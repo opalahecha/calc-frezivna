@@ -2,21 +2,36 @@
 @use 'variables' as v;
 
 :root {
+  --color-background: #1a1210;
+  --color-primary: #c92a1f;
   --color-accent: #e8372b;
-  --color-text: #fff;
-  --color-muted: #c4c1bf;
-  --color-background: #191715;
-  --color-surface: #000;
-  --color-card: var(--color-surface);
-  --color-border: #514b46;
-  --color-on-accent: #fff;
+  --color-surface: #fff;
+  --color-on-dark: #fff;
+  --color-on-light: #1a1210;
+  --color-muted-on-dark: #d9cfca;
+  --color-muted-on-light: #4a3c36;
+  --color-muted: #5e514b;
+  --color-border: #e6e0dc;
+  --color-border-on-dark: #3a2c27;
+  --color-tag: #f3efec;
+  --color-expanded: #f7f4f2;
+  --color-selected: #fcf3f2;
+  --color-control-border: #8a7d77;
+  --radius-panel: 24px;
+  --radius-control: 12px;
+  --radius-pill: 32px;
+  --section-gap: clamp(36px, 6vw, 80px);
+  --panel-padding: clamp(18px, 4vw, 40px);
+  --title-size: clamp(1.75rem, 4.4vw, 2.75rem);
+  --font-size-sm: 0.875rem;
+  --font-size-md: 0.9375rem;
 
   color-scheme: dark;
   font-family: v.$font-family-base;
-  font-size: 14px;
+  font-size: 100%;
   font-weight: 400;
-  line-height: 1.6;
-  color: var(--color-text);
+  line-height: 1.55;
+  color: var(--color-on-dark);
   overflow-wrap: anywhere;
   background-color: var(--color-background);
 }
@@ -38,7 +53,7 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--focus-color, var(--color-accent));
   outline-offset: 4px;
 }
 

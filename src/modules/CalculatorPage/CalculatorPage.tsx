@@ -1,78 +1,127 @@
 import { Button } from '../../components/Button/Button';
+import { Hero } from '../../components/Hero/Hero';
+import { ChevronIcon } from '../../components/iconsSVG';
 import { PathSummary } from '../../components/PathSummary/PathSummary';
-import { SelectionTotal } from '../../components/SelectionTotal/SelectionTotal';
+import { SelectionNotice } from '../../components/SelectionNotice/SelectionNotice';
 import { StageSection } from '../../components/StageSection/StageSection';
-import { stages } from '../../features/calculator/data';
+import { TariffCarousel } from '../../components/TariffCarousel/TariffCarousel';
 import { requestContact } from '../../features/calculator/contact';
+import { stages } from '../../features/calculator/data';
+import { handleSectionLink } from '../../features/calculator/navigation';
+import { teamDescription } from '../../features/calculator/pageContent';
+import { getTotals } from '../../features/calculator/pricing';
+import type { ContactIntent } from '../../features/calculator/types';
 import { useCalculator } from '../../features/calculator/useCalculator';
-import styles from './CalculatorPage.module.scss';
+import { useUsdRate } from '../../features/calculator/useUsdRate';
 
-const shortcuts = [
-  { href: '#master', label: 'Старт' },
-  { href: '#school', label: 'Школа під ключ' },
-  { href: '#brand', label: 'Власний бренд' },
-];
+import styles from './CalculatorPage.module.scss';
 
 export const CalculatorPage = () => {
   const calculator = useCalculator();
+  const { rate, lockDisplayedRate } = useUsdRate();
+  const calculation = getTotals(calculator.selectedItems, rate);
+
+  const handleContact = (intent: ContactIntent) => {
+    lockDisplayedRate();
+    requestContact(intent, calculation);
+  };
 
   return (
     <main className={styles.calculator} aria-label="Конструктор шляху FREZIVNA">
-      <div className={styles.calculator__toolbar}>
-        <div className={styles.calculator__container}>
-          <nav
-            className={styles.calculator__shortcuts}
-            aria-label="Швидкий перехід до етапу"
-          >
-            {shortcuts.map((shortcut) => (
-              <Button
-                key={shortcut.href}
-                size="small"
-                className={styles.calculator__shortcut}
-                href={shortcut.href}
-              >
-                {shortcut.label}
-              </Button>
-            ))}
-            <Button
-              size="small"
-              className={styles.calculator__shortcut}
-              onClick={calculator.handleClear}
-            >
-              Очистити
-            </Button>
-          </nav>
-          <SelectionTotal
-            count={calculator.selectedIds.length}
-            totals={calculator.totals}
-            isCompact
-          />
-        </div>
-      </div>
+      <Hero />
 
-      {stages.map((stage) => (
-        <StageSection
-          key={stage.id}
-          stage={stage}
-          selectedIds={calculator.selectedIds}
-          onSelect={calculator.handleSelect}
-          onClearGroup={calculator.handleClearGroup}
+      <div className={styles.calculator__offers}>
+        <TariffCarousel
+          rate={rate}
+          selectedTariffId={calculator.selectedTariffId}
+          onSelect={calculator.handleSelectTariff}
         />
-      ))}
-
-      <div id="my-path" className={styles.calculator__result}>
-        <div className={styles['calculator__result-container']}>
-          <PathSummary
-            products={calculator.selectedProducts}
-            totals={calculator.totals}
-            onRemove={calculator.handleRemove}
-            onClear={calculator.handleClear}
-            onRequest={() =>
-              requestContact('order', calculator.selectedProducts)
-            }
-          />
-        </div>
+        <a
+          className={styles.calculator__build}
+          href="#build"
+          onClick={handleSectionLink}
+        >
+          <span>
+            <strong>Або збери своє наповнення самостійно</strong>
+            <span>
+              Обери лише ті блоки, які потрібні саме тобі, і одразу побач суму.
+            </span>
+          </span>
+          <span className={styles.calculator__arrow}>
+            <ChevronIcon size={20} />
+          </span>
+        </a>
       </div>
+
+      <section
+        id="build"
+        className={styles.calculator__catalog}
+        aria-label="Конструктор послуг"
+        tabIndex={-1}
+      >
+        <div className={styles['calculator__catalog-actions']}>
+          <Button
+            size="small"
+            variant="outline"
+            href="#my-path"
+            onClick={handleSectionLink}
+          >
+            Мій шлях
+          </Button>
+        </div>
+        {stages.map((stage) => (
+          <StageSection
+            key={stage.id}
+            rate={rate}
+            stage={stage}
+            selectedIds={calculator.selectedIds}
+            onSelect={calculator.handleSelect}
+          />
+        ))}
+      </section>
+
+      {teamDescription && (
+        <section
+          className={styles.calculator__team}
+          aria-labelledby="team-title"
+        >
+          <h2 id="team-title">Хто з тобою працює</h2>
+          <p>{teamDescription}</p>
+        </section>
+      )}
+
+      <PathSummary
+        items={calculation.items}
+        totals={calculation.totals}
+        onRemove={calculator.handleRemove}
+        onClear={calculator.handleClear}
+        onRequest={() => handleContact('order')}
+        onConsultation={() => handleContact('consultation')}
+      />
+
+      <aside
+        className={styles.calculator__notes}
+        aria-label="Вартість і терміни"
+      >
+        <span className={styles['calculator__info-icon']} aria-hidden="true">
+          i
+        </span>
+        <div>
+          <p>
+            <strong>Ціни на сторінці орієнтовні.</strong> Остаточна вартість
+            залежить від обсягу робіт і визначається після консультації та
+            індивідуального прорахунку.
+          </p>
+          <p>
+            Терміни вказані за звичайного завантаження команди. Точні терміни
+            твого проєкту уточнить менеджерка.
+          </p>
+        </div>
+      </aside>
+      <SelectionNotice
+        notice={calculator.notice}
+        onDismiss={calculator.dismissNotice}
+      />
     </main>
   );
 };

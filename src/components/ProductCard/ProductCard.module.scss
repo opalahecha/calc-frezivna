@@ -1,127 +1,210 @@
 @use '../../styles' as s;
 
 .product-card {
-  display: flex;
-  gap: 12px;
+  --choice-size: 1.5rem;
+
   min-width: 0;
-  padding: 16px 12px;
-  background-color: var(--color-card);
   border-bottom: 1px solid var(--color-border);
-  cursor: pointer;
   transition: background-color s.$transition-duration;
 
-  &:focus-within {
-    position: relative;
-    outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
-  }
+  @include s.on-desktop {
+    --choice-size: 26px;
 
-  &:hover:not(.product-card--selected) {
-    background-color: var(--color-card-hover);
+    padding: 22px 0;
   }
 
   &--selected {
-    background-color: var(--color-accent-soft);
+    background: var(--color-selected);
+  }
+
+  &__row {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+
+    @include s.on-desktop {
+      gap: s.$space-4;
+    }
+  }
+
+  &__choice {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    grid-template-columns: var(--choice-size) minmax(0, 1fr);
+    align-items: start;
+    gap: 6px clamp(10px, 2.5vw, s.$space-5);
+    padding: s.$space-4 0 s.$space-4 s.$space-1;
+    cursor: pointer;
+
+    @include s.on-tablet {
+      grid-template-columns: var(--choice-size) minmax(0, 1fr) minmax(
+          0,
+          max-content
+        );
+      padding: s.$space-5 6px;
+    }
+
+    @include s.on-desktop {
+      grid-template-columns: s.$control-min-size minmax(0, 1fr) fit-content(
+          220px
+        );
+      gap: s.$space-4;
+      padding: 0;
+    }
   }
 
   &__control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+  }
+
+  &__indicator {
     display: grid;
-    flex-shrink: 0;
+    width: var(--choice-size);
+    height: var(--choice-size);
     place-items: center;
-    width: 20px;
-    height: 20px;
-    margin: 1px 0 0;
-    appearance: none;
-    background-color: transparent;
-    border: 1px solid var(--color-muted);
-    border-radius: 5px;
-    cursor: pointer;
+    border: 1px solid var(--color-control-border);
+    border-radius: 6px;
+    color: var(--color-on-dark);
+    background: var(--color-surface);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
 
-    &::after {
-      width: 5px;
-      height: 10px;
-      border: solid #fff;
-      border-width: 0 2px 2px 0;
-      content: '';
-      opacity: 0;
-      transform: translateY(-1px) rotate(45deg);
-    }
-
-    &:checked {
-      background-color: var(--color-accent);
-      border-color: var(--color-accent);
-    }
-
-    &:checked::after {
-      opacity: 1;
+    @include s.on-desktop {
+      justify-self: center;
+      margin-block-start: 9px;
     }
   }
 
-  &__content {
+  &__control:checked + &__indicator {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  &__control:focus-visible + &__indicator {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  &__copy,
+  &__prices {
     display: grid;
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 8px;
     min-width: 0;
+    gap: s.$space-1;
 
-    @include s.on-wide-mobile {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 4px 12px;
+    @include s.on-desktop {
+      padding-block-start: s.$space-2;
     }
   }
 
-  &__title {
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
+  &__copy {
+    @include s.on-desktop {
+      gap: s.$space-2;
+    }
+  }
+
+  &__title,
+  &__price {
+    font-size: clamp(1rem, 2.25vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &__description,
+  &__estimate {
+    color: var(--color-muted-on-light);
+    font-size: var(--font-size-md);
+    line-height: 1.45;
+  }
+
+  &__description {
+    @include s.on-desktop {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  &__prices {
+    grid-column: 2;
 
     @include s.on-tablet {
-      font-size: 15px;
+      grid-column: 3;
+      max-width: 14rem;
+      text-align: end;
+    }
+
+    @include s.on-desktop {
+      max-width: 220px;
     }
   }
 
   &__price {
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-    text-align: left;
-
-    @include s.on-wide-mobile {
-      max-width: 112px;
-      text-align: right;
-    }
-
-    @include s.on-tablet {
-      max-width: 200px;
-      font-size: 14px;
+    @include s.on-desktop {
+      font-size: 1.1875rem;
     }
   }
 
-  &__description {
-    grid-column: 1 / -1;
-    max-width: 760px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--color-muted);
-
-    @include s.on-tablet {
-      grid-column: 1;
-      font-size: 13px;
-    }
+  &__estimate {
+    font-size: var(--font-size-sm);
   }
 
   &__badge {
-    grid-column: 1 / -1;
     justify-self: start;
-    margin-top: 8px;
-    padding: 4px 8px;
-    font-size: 10px;
+    color: var(--color-primary);
+    font-size: 0.8125rem;
     font-weight: 700;
-    line-height: 1.4;
-    color: #fff;
-    text-transform: uppercase;
-    background-color: var(--color-accent-text, var(--color-accent));
-    border-radius: 3px;
+  }
+
+  &__toggle {
+    --button-border: transparent;
+
+    flex: none;
+    margin-block-start: 6px;
+
+    @include s.on-tablet {
+      margin-block-start: 10px;
+      margin-inline-start: s.$space-1;
+    }
+
+    @include s.on-desktop {
+      margin: 0;
+    }
+  }
+
+  &__details {
+    margin: 0 0 14px min(12%, 48px);
+    padding: 14px clamp(s.$space-3, 2vw, s.$space-5);
+    border-radius: var(--radius-control);
+    background: var(--color-expanded);
+    font-size: var(--font-size-md);
+
+    > p {
+      margin: 0;
+    }
+
+    ul {
+      margin: s.$space-2 0;
+      padding-inline-start: s.$space-5;
+    }
+
+    strong {
+      color: var(--color-primary);
+    }
+
+    @include s.on-desktop {
+      margin: 12px 60px 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+    }
+  }
+
+  &__details-title {
+    @include s.eyebrow(var(--color-muted));
   }
 }

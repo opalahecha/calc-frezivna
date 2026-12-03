@@ -1,5 +1,6 @@
-import type { ContactIntent, Product } from './types';
-import { formatPrice, getContactSummary, getTotals } from './utils';
+import { getContactSummary } from './contactSummary';
+import { formatPrice } from './pricing';
+import type { ContactIntent, SelectionCalculation } from './types';
 
 let activeRequestId: string | undefined;
 
@@ -29,19 +30,58 @@ export const subscribeToContactCompletion = (onComplete: () => void) => {
   return () => window.removeEventListener('message', handleMessage);
 };
 
-export const requestContact = (intent: ContactIntent, products: Product[]) => {
-  const totals = getTotals(products);
+export const requestContact = (
+  intent: ContactIntent,
+  calculation: SelectionCalculation,
+) => {
+  // Preserve the original-currency fields for existing message consumers.
+  const totals = {
+    uah: 0,
+    usdMin: 0,
+    usdMax: 0,
+    quoteCount: 0,
+    hasFromPrice: false,
+  };
+  for (const {
+    item: { price },
+  } of calculation.items) {
+    if (price.kind === 'quote') {
+      totals.quoteCount += 1;
+    } else if (price.kind === 'range') {
+      totals.usdMin += price.min;
+      totals.usdMax += price.max;
+    } else if (price.currency === 'USD') {
+      totals.usdMin += price.amount;
+      totals.usdMax += price.amount;
+    } else {
+      totals.uah += price.amount;
+      totals.hasFromPrice ||= price.kind === 'from';
+    }
+  }
+
   const detail = {
     type: 'frezivna:contact-request',
     requestId: crypto.randomUUID(),
     intent,
-    summary: getContactSummary(intent, products, totals),
-    products: products.map((product) => ({
-      id: product.id,
-      title: product.title,
-      price: formatPrice(product.price),
+    summary: getContactSummary(intent, calculation),
+    products: calculation.items.map(({ item }) => ({
+      id: item.id,
+      title: item.title,
+      price: formatPrice(item.price),
     })),
     totals,
+    calculation: {
+      ...calculation,
+      items: calculation.items.map(({ item, uahPrice }) => ({
+        item: {
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          kind: item.kind,
+        },
+        uahPrice,
+      })),
+    },
   };
 
   if (window.parent !== window) {

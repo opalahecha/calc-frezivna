@@ -1,91 +1,96 @@
+import { formatSelectionPrice } from '../../features/calculator/pricing';
+import type {
+  PriceTotals,
+  PricedSelectionItem,
+  SelectionItem,
+} from '../../features/calculator/types';
 import { Button } from '../Button/Button';
-import type { PriceTotals, Product } from '../../features/calculator/types';
-import { formatPrice } from '../../features/calculator/utils';
+import { CloseIcon } from '../iconsSVG';
 import { SelectionTotal } from '../SelectionTotal/SelectionTotal';
+
 import styles from './PathSummary.module.scss';
 
 interface Props {
-  products: Product[];
+  items: readonly PricedSelectionItem[];
   totals: PriceTotals;
-  onRemove: (productId: string) => void;
+  onRemove: (item: SelectionItem) => void;
   onClear: () => void;
   onRequest: () => void;
+  onConsultation: () => void;
 }
 
 export const PathSummary = ({
-  products,
+  items,
   totals,
   onRemove,
   onClear,
   onRequest,
+  onConsultation,
 }: Props) => {
-  const isEmpty = products.length === 0;
+  const isEmpty = items.length === 0;
 
   return (
-    <section className={styles.summary} aria-labelledby="summary-title">
-      <div className={styles.summary__content}>
-        <p className={styles.summary__eyebrow}>Підсумок</p>
-        <h2 id="summary-title" className={styles.summary__title}>
-          Мій шлях
-        </h2>
-        <p className={styles.summary__status} role="status">
-          Обрано: {products.length}
+    <section
+      id="my-path"
+      className={styles.summary}
+      aria-labelledby="summary-title"
+      tabIndex={-1}
+    >
+      <div className={styles.summary__meta}>
+        <span>Сума</span>
+        <span role="status">Обрано: {items.length}</span>
+      </div>
+      <h2 id="summary-title" className={styles.summary__title}>
+        Мій шлях
+      </h2>
+      {isEmpty ? (
+        <p className={styles.summary__empty}>
+          Поки що порожньо. Обери продукти в блоках вище, і вони з’являться тут.
         </p>
-        {isEmpty ? (
-          <>
-            <p className={styles.summary__empty}>
-              Поки що порожньо. Обери продукти в слотах вище, і вони з’являться
-              тут.
-            </p>
-            <Button uppercase onClick={onRequest} disabled>
-              Залишити заявку
-            </Button>
-          </>
-        ) : (
-          <SelectionTotal
-            count={products.length}
-            totals={totals}
-            onRequest={onRequest}
-          />
-        )}
+      ) : (
+        <>
+          <ul className={styles.summary__list} aria-label="Вибрані позиції">
+            {items.map((line) => (
+              <li key={line.item.id} className={styles.summary__item}>
+                <span>{line.item.title}</span>
+                <strong>{formatSelectionPrice(line)}</strong>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  className={styles.summary__remove}
+                  aria-label={'Прибрати «' + line.item.title + '»'}
+                  onClick={() => onRemove(line.item)}
+                >
+                  <CloseIcon />
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <SelectionTotal totals={totals} />
+        </>
+      )}
 
+      <div className={styles.summary__actions}>
+        <Button
+          className={styles.summary__request}
+          uppercase
+          onClick={onRequest}
+          disabled={isEmpty}
+        >
+          Залишити заявку
+        </Button>
+        <Button
+          className={styles.summary__consultation}
+          variant="outline"
+          onClick={onConsultation}
+        >
+          Не знаєш, що обрати? Запишись на безкоштовну консультацію
+        </Button>
         {!isEmpty && (
-          <details className={styles.summary__details}>
-            <summary className={styles.summary__toggle}>
-              Переглянути обране ({products.length})
-            </summary>
-            <ul className={styles.summary__list}>
-              {products.map((product) => (
-                <li key={product.id} className={styles.summary__item}>
-                  <div>
-                    <p className={styles.summary__name}>{product.title}</p>
-                    <p className={styles.summary__price}>
-                      {formatPrice(product.price)}
-                    </p>
-                  </div>
-                  <Button
-                    size="icon"
-                    aria-label={`Прибрати «${product.title}»`}
-                    onClick={() => onRemove(product.id)}
-                  >
-                    <span aria-hidden="true">×</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            <Button
-              size="small"
-              className={styles.summary__clear}
-              onClick={onClear}
-            >
-              Очистити все
-            </Button>
-          </details>
+          <Button variant="outline" size="small" onClick={onClear}>
+            Очистити все
+          </Button>
         )}
-
-        <p className={styles.summary__footnote}>
-          Будь-який продукт додає тебе до безкоштовного чату FREZIVNA NAIL CHAT.
-        </p>
       </div>
     </section>
   );

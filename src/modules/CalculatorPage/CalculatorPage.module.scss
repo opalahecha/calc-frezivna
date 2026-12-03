@@ -1,48 +1,163 @@
 @use '../../styles' as s;
 
 .calculator {
-  background-color: var(--color-background);
+  @include s.page-container;
 
-  &__container {
-    @include s.page-container;
+  display: grid;
+  gap: var(--section-gap);
+  padding-block-end: clamp(40px, 7vw, 96px);
+
+  @include s.on-desktop {
+    gap: 0;
+    padding-block-end: 96px;
   }
 
-  &__toolbar {
-    padding-block: 24px;
+  &__offers {
+    display: grid;
+    min-width: 0;
+    gap: s.$space-5;
 
-    @include s.on-tablet {
-      padding-block: 32px;
+    @include s.on-desktop {
+      gap: s.$space-3;
+      margin-block-start: 80px;
     }
   }
 
-  &__shortcuts {
+  &__build {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-block: 0 24px;
-  }
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(s.$space-3, 3vw, s.$space-6);
+    padding: clamp(s.$space-4, 3.5vw, 28px);
+    border: 2px dashed var(--color-accent);
+    border-radius: var(--radius-panel);
+    color: var(--color-on-dark);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    text-decoration: none;
 
-  &__shortcut {
-    flex: 1 1 auto;
+    &:hover {
+      background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    }
 
-    @include s.on-tablet {
-      flex-grow: 0;
+    strong {
+      display: block;
+      font-size: clamp(1rem, 3vw, 1.625rem);
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    > span:first-child > span {
+      display: block;
+      margin-block-start: 6px;
+      color: var(--color-muted-on-dark);
+      font-size: var(--font-size-md);
+    }
+
+    @include s.on-desktop {
+      gap: s.$space-5;
+      padding: 24px 28px;
+      border-radius: 20px;
     }
   }
 
-  &__result {
-    padding: 12px;
-    scroll-margin-top: 24px;
-    background-color: var(--color-background);
+  &__arrow {
+    display: grid;
+    width: clamp(s.$control-min-size, 5vw, 52px);
+    aspect-ratio: 1;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
 
-    @include s.on-tablet {
-      padding: 20px 24px;
+    @include s.on-desktop {
+      width: 52px;
     }
   }
 
-  &__result-container {
-    width: 100%;
-    max-width: s.$container-max-width;
-    margin-inline: auto;
+  &__catalog {
+    display: grid;
+    min-width: 0;
+    gap: clamp(18px, 3vw, 32px);
+    scroll-margin-top: s.$section-scroll-offset;
+
+    @include s.on-desktop {
+      gap: 0;
+      padding-block-end: 40px;
+
+      > section + section {
+        margin-block-start: 28px;
+      }
+    }
+  }
+
+  &__catalog-actions {
+    justify-self: end;
+
+    @include s.on-desktop {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+    }
+  }
+
+  &__team {
+    @include s.light-panel;
+
+    h2 {
+      @include s.section-title;
+    }
+
+    p {
+      margin: 14px 0 0;
+      color: var(--color-muted-on-light);
+    }
+  }
+
+  &__notes {
+    display: flex;
+    gap: s.$space-4;
+    padding-block-start: clamp(18px, 3vw, 28px);
+    border-top: 1px solid var(--color-border-on-dark);
+    color: var(--color-muted-on-dark);
+    font-size: var(--font-size-sm);
+
+    p {
+      margin: 0 0 s.$space-2;
+    }
+
+    strong {
+      color: var(--color-on-dark);
+    }
+
+    @include s.on-desktop {
+      margin-block-start: 32px;
+      padding-block-start: 28px;
+
+      > div {
+        max-width: 860px;
+      }
+
+      p:last-child {
+        margin-block-end: 0;
+      }
+    }
+  }
+
+  &__info-icon {
+    display: grid;
+    width: 2em;
+    height: 2em;
+    flex: none;
+    place-items: center;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-weight: 700;
+
+    @include s.on-desktop {
+      width: 32px;
+      height: 32px;
+    }
   }
 }

@@ -4,6 +4,7 @@ import styles from './Button.module.scss';
 
 interface CommonProps {
   size?: 'small' | 'medium' | 'icon';
+  variant?: 'primary' | 'light' | 'outline';
   fullWidth?: boolean;
   uppercase?: boolean;
 }
@@ -21,6 +22,7 @@ export const Button = ({
   children,
   className,
   size = 'medium',
+  variant = 'primary',
   fullWidth = false,
   uppercase = false,
   ...props
@@ -28,6 +30,7 @@ export const Button = ({
   const classes = [
     styles.button,
     size !== 'medium' && styles[`button--${size}`],
+    variant !== 'primary' && styles[`button--${variant}`],
     fullWidth && styles['button--full-width'],
     uppercase && styles['button--uppercase'],
     className,

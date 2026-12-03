@@ -1,110 +1,133 @@
 @use '../../styles' as s;
 
 .summary {
-  --color-text: var(--color-background);
-  --color-muted: var(--color-text);
-  --color-card: var(--color-on-accent);
-  --color-border: var(--color-accent);
+  @include s.light-panel;
 
+  display: grid;
   min-width: 0;
-  padding: 8px;
-  color: var(--color-text);
-  background-color: var(--color-accent);
-  border-radius: 16px;
+  gap: s.$space-4;
+  border: 3px solid var(--color-primary);
+  scroll-margin-top: s.$section-scroll-offset;
 
-  &__content {
-    min-width: 0;
-    padding: 24px 8px;
-    background-color: var(--color-on-accent);
-    border-radius: 10px;
+  @include s.on-desktop {
+    gap: 18px;
+    margin-block-start: 32px;
+    padding: 36px;
+  }
 
-    @include s.on-tablet {
-      padding: 32px 22px;
-    }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px s.$space-4;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
 
     @include s.on-desktop {
-      padding-block: 40px;
+      line-height: normal;
     }
-  }
-
-  &__eyebrow {
-    margin: 0 0 12px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  &__empty {
-    max-width: 540px;
-    margin: 0 0 24px;
   }
 
   &__title {
-    margin: 0 0 24px;
-    font-size: 28px;
-    line-height: 1.2;
-    text-transform: uppercase;
+    @include s.section-title;
+
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+
+    @include s.on-desktop {
+      font-size: 2.75rem;
+      line-height: normal;
+    }
   }
 
-  &__status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    clip-path: inset(50%);
-    border: 0;
-  }
+  &__empty {
+    margin: 0;
+    color: var(--color-muted);
 
-  &__details {
-    margin-top: 16px;
-  }
-
-  &__toggle {
-    min-height: 44px;
-    padding-block: 12px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
+    @include s.on-desktop {
+      line-height: normal;
+    }
   }
 
   &__list {
     display: grid;
-    gap: 12px;
-    margin: 16px 0 0;
+    gap: 6px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   &__item {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: s.$space-1 s.$space-3;
+    padding-block: 6px;
     border-bottom: 1px solid var(--color-border);
+
+    > strong {
+      grid-row: 2;
+      font-size: var(--font-size-md);
+    }
+
+    @include s.on-tablet {
+      grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto;
+
+      > strong {
+        grid-row: auto;
+        text-align: end;
+      }
+    }
   }
 
-  &__name {
-    margin: 0 0 4px;
-    font-size: 13px;
-    font-weight: 600;
+  &__remove {
+    --button-border: var(--color-border);
+
+    grid-column: -2;
+    grid-row: 1 / span 2;
+
+    @include s.on-tablet {
+      grid-row: 1;
+    }
   }
 
-  &__price {
-    margin: 0;
-    font-size: 12px;
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: s.$space-3;
+    margin-block-start: 2px;
+
+    > button {
+      width: 100%;
+
+      @include s.on-inline-actions {
+        width: auto;
+      }
+    }
+
+    @include s.on-desktop {
+      margin-block-start: 0;
+    }
   }
 
-  &__clear {
-    margin-top: 16px;
+  &__request,
+  &__consultation {
+    @include s.on-desktop {
+      min-height: 51px;
+      line-height: normal;
+    }
   }
 
-  &__footnote {
-    max-width: 440px;
-    margin: 24px 0 0;
-    font-size: 12px;
+  &__request {
+    @include s.on-desktop {
+      padding: 16px 26px;
+      border: 0;
+      font-size: 1rem;
+    }
+  }
+
+  &__consultation {
+    @include s.on-desktop {
+      padding: 14px 22px;
+    }
   }
 }

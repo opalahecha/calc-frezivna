@@ -4,75 +4,64 @@ export const stages: Stage[] = [
   {
     id: 'master',
     number: '01',
-    title: 'Майстер',
-    description:
-      'Навчання, практика й спільнота. Початок шляху: опануй техніку й отримай відгук від Фрезівни.',
+    title: 'Онлайн-продукт: з чого почати',
+    description: 'Обери один варіант, щоб зрозуміти, що, кому і як продавати.',
     groups: [
       {
-        id: 'learning',
-        title: 'Навчання',
-        hint: 'Обери один формат інтенсиву Nail Practice',
+        id: 'start',
+        title: 'Старт',
+        hint: 'Обери один варіант',
         selection: 'single',
         products: [
           {
-            id: 'lessons',
-            title: 'Nail Practice: Lessons',
+            id: 'express',
+            title: 'Експрес-аналіз',
             description:
-              '5 уроків протягом тижня, відповіді на питання, доступ до записів на рік, сертифікат про прослуховування курсу.',
-            price: {
-              kind: 'fixed',
-              amount: 499,
-              currency: 'UAH',
-            },
+              'Експертам, у яких ще немає продукту і які не знають, як монетизувати свої знання',
+            price: { kind: 'fixed', amount: 3000, currency: 'UAH' },
+            contents: [
+              'Коротке опитування',
+              'Аналіз твоєї сторінки',
+              'Короткий аналіз аудиторії',
+              'Пропозиції, що можна продавати і в якому форматі',
+            ],
+            result: 'Розуміння, з чого почати монетизацію',
           },
           {
-            id: 'live',
-            title: 'Nail Practice: Live',
-            badge: 'ОБМЕЖЕНО 24 МІСЦЯ',
+            id: 'audit',
+            title: 'Аудит «Від ідеї до власного онлайн-продукту»',
             description:
-              'Усе з Lessons і практика на моделі під наглядом Фрезівни в Zoom, групи до 6 осіб, сертифікат про навчання та відпрацювання курсу.',
-            price: {
-              kind: 'fixed',
-              amount: 3500,
-              currency: 'UAH',
-            },
+              'Експертам у багатьох нішах, які хочуть онлайн-продукт, але не знають, як його упакувати й продавати',
+            price: { kind: 'fixed', amount: 250, currency: 'USD' },
+            contents: [
+              'Бриф',
+              'Перший Zoom: уточнюємо запит і цілі',
+              'Аналіз цільової аудиторії',
+              'Формат і структура продукту',
+              'Варіанти тарифів',
+              'Лід-магніт',
+              'Воронка продажу',
+              'Канали й реклама',
+              'Рекомендовані інструменти',
+              'План у форматі презентації',
+              'Фінальний Zoom: презентація потенційних продуктів, проходимо план і вирішуємо наступний крок',
+            ],
+            result:
+              'Готова карта пропозиції: що, кому, за скільки і де продавати',
           },
-        ],
-      },
-      {
-        id: 'diagnostic',
-        title: 'Діагностика',
-        hint: 'За бажанням',
-        selection: 'multiple',
-        products: [
           {
-            id: 'nail-diagnostic',
-            title: 'Nail Diagnostic',
-            description:
-              'Менеджер уточнює найближчі вільні дати, ти надсилаєш роботи й заповнюєш анкету.',
-            price: {
-              kind: 'fixed',
-              amount: 2500,
-              currency: 'UAH',
-            },
-          },
-        ],
-      },
-      {
-        id: 'community',
-        title: 'Спільнота',
-        hint: 'За бажанням',
-        selection: 'multiple',
-        products: [
-          {
-            id: 'nail-club',
-            title: 'Nail Club',
-            description: 'Платний Telegram-клуб для майстрів манікюру.',
-            price: {
-              kind: 'fixed',
-              amount: 399,
-              currency: 'UAH',
-            },
+            id: 'audit-plus',
+            title: 'Аудит+',
+            description: 'Тим, хто хоче впроваджувати план разом із менторами',
+            price: { kind: 'fixed', amount: 650, currency: 'USD' },
+            contents: [
+              'Увесь аудит',
+              '4 тижні впровадження: ти робиш за планом',
+              'Ментор з продукту і структури та технічний ментор перевіряють кожен етап і домашні завдання',
+              'Підказки з налаштувань і коригування плану за потреби',
+            ],
+            result:
+              'Карта пропозиції і впроваджені перші кроки під контролем менторів',
           },
         ],
       },
@@ -81,10 +70,53 @@ export const stages: Stage[] = [
   {
     id: 'school',
     number: '02',
-    title: 'Експерт зі своєю школою',
+    title: 'Власний онлайн-продукт або школа',
     description:
-      'Збери власну онлайн-школу з блоків: сторінки, оплата, спільнота, аналітика.',
+      'Експертам, у яких є готові матеріали (відеоуроки, навчальні матеріали, чек-листи, PDF тощо) і які хочуть віддати технічну частину.',
     groups: [
+      {
+        id: 'product',
+        title: 'Продукт',
+        selection: 'multiple',
+        products: [
+          {
+            id: 'online-course',
+            title: 'Онлайн-курс під ключ (без сайту)',
+            description: 'Готовий курс із програмою і налаштованою платформою',
+            price: { kind: 'from', amount: 1500, currency: 'USD' },
+            contents: [
+              'Аналіз цільової аудиторії',
+              'Програма курсу',
+              'Структура модулів',
+              'План уроків (які уроки потрібно зняти)',
+              'Тарифи',
+              'Налаштування курсу на платформі',
+              'Налаштування оплат',
+              'Тестова покупка',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'platform',
+        title: 'Платформа',
+        selection: 'multiple',
+        products: [
+          {
+            id: 'online-school',
+            title: 'Онлайн-школа з нуля',
+            description: 'Налаштована платформа для твоїх курсів',
+            price: { kind: 'from', amount: 49500, currency: 'UAH' },
+            contents: [
+              'Налаштування платформи',
+              'Курси й модулі',
+              'Графік відкриття уроків',
+              'Тарифи й доступи',
+              'Листи учням',
+            ],
+          },
+        ],
+      },
       {
         id: 'website',
         title: 'Сайт',
@@ -93,118 +125,111 @@ export const stages: Stage[] = [
         products: [
           {
             id: 'landing',
-            title: 'Лендінг',
-            description: 'Одна сторінка під твій продукт.',
-            price: {
-              kind: 'from',
-              amount: 16500,
-              currency: 'UAH',
-            },
-          },
-          {
-            id: 'website-four',
-            title: 'Сайт до 4 сторінок',
-            description: 'Головна, про тебе, продукти, контакти.',
-            price: {
-              kind: 'from',
-              amount: 33000,
-              currency: 'UAH',
-            },
+            title: 'Лендинг',
+            description: 'Односторінковий сайт під твій продукт',
+            price: { kind: 'from', amount: 8000, currency: 'UAH' },
+            contents: [
+              'Структура сторінки',
+              'Блоки під продукт',
+              'Кнопки оплати чи заявки',
+            ],
           },
           {
             id: 'website-ten',
-            title: 'Сайт до 10 сторінок',
+            title: 'Сайт до 10 сторінок на готовому шаблоні',
             description:
-              'Розширена структура з блогом і окремими сторінками продуктів.',
-            price: {
-              kind: 'from',
-              amount: 82500,
-              currency: 'UAH',
-            },
+              'Швидкий старт: беремо готовий дизайн і налаштовуємо його під твій продукт',
+            price: { kind: 'from', amount: 18000, currency: 'UAH' },
+            contents: [
+              'Структура сторінок',
+              'Підбір шаблону',
+              'Налаштування шаблону під твій продукт і твої кольори',
+            ],
+          },
+          {
+            id: 'website-custom',
+            title: 'Сайт з унікальним дизайном під твій бренд',
+            description:
+              'Від 1 сторінки: дизайн малюємо з нуля, сайт не схожий на жоден шаблон',
+            price: { kind: 'from', amount: 35000, currency: 'UAH' },
+            contents: [
+              'Прототип структури',
+              'Унікальний дизайн під твій бренд',
+              'Розробка блоків під замовлення',
+            ],
           },
         ],
       },
       {
-        id: 'school-payment',
-        title: 'Школа й оплата',
+        id: 'payments',
+        title: 'Оплата й облік',
         hint: 'Можна обрати кілька блоків',
         selection: 'multiple',
         products: [
           {
-            id: 'online-school',
-            title: 'Онлайн-школа з нуля',
-            description:
-              'Налаштування школи, матеріалів і доступів для учасників.',
-            price: {
-              kind: 'from',
-              amount: 49500,
-              currency: 'UAH',
-            },
-          },
-          {
-            id: 'liqpay',
-            title: 'Прийом платежів LiqPay',
-            description: 'Підключення оплат до твоєї школи.',
-            price: {
-              kind: 'from',
-              amount: 8500,
-              currency: 'UAH',
-            },
+            id: 'online-payments',
+            title: 'Налаштування та інтеграція онлайн-оплат',
+            description: 'Підключення оплат до школи, курсу чи сайту',
+            price: { kind: 'from', amount: 3000, currency: 'UAH' },
+            contents: [
+              'Підключення платіжної системи',
+              'Інтеграція зі школою чи сайтом',
+              'Тестова оплата',
+            ],
           },
           {
             id: 'crm',
             title: 'CRM-інтеграція',
-            description: 'Облік клієнтів і продажів у CRM, зв’язок зі школою.',
-            price: {
-              kind: 'quote',
-            },
+            description: 'Облік клієнтів і продажів',
+            price: { kind: 'from', amount: 5000, currency: 'UAH' },
+            contents: ['Підключення CRM', 'Зв’язок зі школою'],
+          },
+        ],
+      },
+      {
+        id: 'community',
+        title: 'Спільнота',
+        selection: 'multiple',
+        products: [
+          {
+            id: 'telegram-club',
+            title: 'Закритий Telegram-клуб або канал за підпискою',
+            description: 'Платна спільнота з автоматичним доступом',
+            price: { kind: 'from', amount: 20000, currency: 'UAH' },
+            contents: [
+              'Створення клубу чи каналу',
+              'Підключення оплати й автоматичних списань',
+              'Налаштування доступів',
+            ],
           },
         ],
       },
       {
         id: 'search',
-        title: 'Блог і пошук',
+        title: 'Аналітика й пошук',
         hint: 'Можна обрати кілька блоків',
         selection: 'multiple',
         products: [
           {
-            id: 'blog',
-            title: 'Блог',
-            description: 'Сторінка з матеріалами для твоїх майбутніх учнів.',
-            price: {
-              kind: 'from',
-              amount: 16500,
-              currency: 'UAH',
-            },
+            id: 'analytics',
+            title: 'Підключення аналітики та реклами',
+            description:
+              'GA4, Google Ads, Search Console, Tag Manager. Без ведення реклами',
+            price: { kind: 'from', amount: 6000, currency: 'UAH' },
+            contents: [
+              'Google Analytics 4',
+              'Google Ads',
+              'Google Search Console',
+              'Google Tag Manager',
+              'Відстеження покупок',
+            ],
           },
           {
             id: 'seo',
-            title: 'SEO',
-            description: 'Налаштування, щоб сайт знаходили в Google.',
-            price: {
-              kind: 'from',
-              amount: 8500,
-              currency: 'UAH',
-            },
-          },
-        ],
-      },
-      {
-        id: 'own-community',
-        title: 'Власна спільнота',
-        hint: 'За бажанням',
-        selection: 'multiple',
-        products: [
-          {
-            id: 'telegram-club',
-            title: 'Закритий Telegram-клуб',
-            description:
-              'Налаштований клуб із групами, правилами й доступами для твоїх учасників.',
-            price: {
-              kind: 'from',
-              amount: 25000,
-              currency: 'UAH',
-            },
+            title: 'SEO-оптимізація',
+            description: 'Щоб сайт знаходили в Google',
+            price: { kind: 'from', amount: 5000, currency: 'UAH' },
+            contents: ['Базове SEO-налаштування сайту'],
           },
         ],
       },
@@ -213,89 +238,39 @@ export const stages: Stage[] = [
   {
     id: 'brand',
     number: '03',
-    title: 'Власний бренд',
+    title: 'Упаковка власного бренду',
     description:
-      'Від домашнього майстра до впізнаваного бренду: стиль, команда й системи, які працюють без тебе щодня.',
+      'Додатково: для експертів, які хочуть впізнаваний стиль на всіх своїх сторінках і матеріалах.',
     groups: [
       {
         id: 'branding',
         title: 'Бренд',
-        hint: 'Обери один варіант',
-        selection: 'single',
-        products: [
-          {
-            id: 'brand-style',
-            title: 'Бренд-стиль',
-            description:
-              'Айдентика й візуальний стиль твоїх сторінок і матеріалів.',
-            price: {
-              kind: 'from',
-              amount: 25000,
-              currency: 'UAH',
-            },
-          },
-          {
-            id: 'brand-school',
-            title: 'Бренд-стиль + школа чи сайт',
-            description:
-              'Бренд разом зі школою чи сайтом, зібраними в єдиному стилі.',
-            price: {
-              kind: 'quote',
-            },
-          },
-        ],
-      },
-      {
-        id: 'team',
-        title: 'Команда й системи',
         hint: 'Можна обрати кілька блоків',
         selection: 'multiple',
         products: [
           {
-            id: 'online-team',
-            title: 'Онлайн-команда',
-            description:
-              'Налаштування команди й навчання 4–6 людей у 2–3 сесіях.',
-            price: {
-              kind: 'range',
-              min: 1500,
-              max: 2500,
-              currency: 'USD',
-            },
+            id: 'brand-identity',
+            title: 'Логотип, шрифти й кольори',
+            description: 'Основа твого фірмового стилю',
+            price: { kind: 'from', amount: 5000, currency: 'UAH' },
+            contents: [
+              'Логотип',
+              'Підбір фірмових шрифтів',
+              'Підбір фірмових кольорів',
+            ],
           },
           {
-            id: 'support',
-            title: 'Онлайн-відділ підтримки',
-            description:
-              'З нуля: скрипти, база знань, терміни відповідей, звітність і мотивація.',
-            price: {
-              kind: 'quote',
-            },
-          },
-          {
-            id: 'mentoring',
-            title: 'Менторство',
-            description: 'Персональний супровід Фрезівни на твоєму шляху.',
-            price: {
-              kind: 'quote',
-            },
-          },
-        ],
-      },
-      {
-        id: 'premium',
-        title: 'Усе разом',
-        hint: 'Преміум-пакет, під твої навички',
-        selection: 'multiple',
-        products: [
-          {
-            id: 'premium-turnkey',
-            title: 'Преміум під ключ',
-            description:
-              'Сайт чи лендінг (головна й 2 підсторінки), закритий Telegram-клуб, усі платіжні системи й CRM, упаковка під твої навички, плюс менторство.',
-            price: {
-              kind: 'quote',
-            },
+            id: 'design-templates',
+            title: 'Дизайн шаблонів',
+            description: 'Навчальні матеріали в одному стилі',
+            price: { kind: 'fixed', amount: 150, currency: 'USD' },
+            contents: [
+              'Чек-листи',
+              'PDF-файли',
+              'Сертифікати',
+              'Обкладинки уроків',
+              'Обкладинки хайлайтів',
+            ],
           },
         ],
       },

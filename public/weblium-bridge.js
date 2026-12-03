@@ -1,6 +1,11 @@
 ﻿/* global window, document, MutationObserver, HTMLTextAreaElement */
 
 (() => {
+  const scriptUrl = document.currentScript?.src;
+  const noticeStyles = scriptUrl
+    ? new URL('selection-notice.css', scriptUrl).href
+    : undefined;
+
   const init = () => {
     window.frezivnaEmbedCleanup?.();
     const frame = document.getElementById('frezivna-calculator');
@@ -15,9 +20,63 @@
     let submittedId;
     let observer;
     let timeout;
+    let selectionNotice;
+    let selectionNoticeTimeout;
 
     const send = (data) => frame.contentWindow?.postMessage(data, origin);
     const requestHeight = () => send({ type: 'frezivna:resize-request' });
+    const dismissSelectionNotice = () => {
+      clearTimeout(selectionNoticeTimeout);
+      selectionNotice?.element.remove();
+      selectionNotice = undefined;
+    };
+    const scheduleNoticeDismiss = () => {
+      clearTimeout(selectionNoticeTimeout);
+      selectionNoticeTimeout = setTimeout(() => {
+        if (!selectionNotice?.element.matches(':hover, :focus-within'))
+          dismissSelectionNotice();
+      }, 6000);
+    };
+    const showSelectionNotice = (text) => {
+      if (typeof text !== 'string' || text.length > 250) return;
+      if (!text.trim()) {
+        dismissSelectionNotice();
+        return;
+      }
+
+      if (!selectionNotice) {
+        const element = document.createElement('div');
+        element.className = 'frezivna-selection-notice';
+        const icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '✓';
+        const message = document.createElement('span');
+        message.setAttribute('role', 'status');
+        const link = document.createElement('a');
+        const pathUrl = new URL(frame.src);
+        pathUrl.hash = 'my-path';
+        link.href = pathUrl.href;
+        link.textContent = 'Мій шлях';
+        link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          send({ type: 'frezivna:notice-go-to-path' });
+          dismissSelectionNotice();
+        });
+        element.addEventListener('pointerleave', scheduleNoticeDismiss);
+        element.addEventListener('focusout', scheduleNoticeDismiss);
+        element.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') dismissSelectionNotice();
+        });
+        element.append(icon, message, link);
+        document.body.append(element);
+        selectionNotice = { element, message };
+      }
+
+      selectionNotice.message.textContent = text;
+      scheduleNoticeDismiss();
+    };
     const cancelFill = () => {
       pending = undefined;
       observer?.disconnect();
@@ -70,6 +129,7 @@
         data.requestId.length > 100
       )
         return;
+      dismissSelectionNotice();
       cancelFill();
       requestId = undefined;
       submittedId = undefined;
@@ -105,6 +165,8 @@
       if (event.origin !== origin || event.source !== frame.contentWindow)
         return;
       if (event.data?.type === 'frezivna:contact-request') open(event.data);
+      if (event.data?.type === 'frezivna:selection-notice')
+        showSelectionNotice(event.data.text);
       if (event.data?.type === 'frezivna:scroll-to-summary') {
         const offset = event.data.offset;
         if (Number.isFinite(offset) && offset >= 0 && offset <= 100000) {
@@ -164,6 +226,13 @@
       });
     };
 
+    if (noticeStyles && !document.getElementById('frezivna-selection-styles')) {
+      const stylesheet = document.createElement('link');
+      stylesheet.id = 'frezivna-selection-styles';
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = noticeStyles;
+      document.head.append(stylesheet);
+    }
     window.addEventListener('message', onMessage);
     document.addEventListener('popup.onClose', onClose);
     document.addEventListener('submit', onSubmit, true);
@@ -172,6 +241,7 @@
     requestHeight();
     window.frezivnaEmbedCleanup = () => {
       cancelFill();
+      dismissSelectionNotice();
       window.removeEventListener('message', onMessage);
       document.removeEventListener('popup.onClose', onClose);
       document.removeEventListener('submit', onSubmit, true);
