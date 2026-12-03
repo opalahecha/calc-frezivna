@@ -1,0 +1,20 @@
+@use '../../styles' as s;
+
+.total {
+  &__amount {
+    margin: 0;
+    font-size: clamp(1.25rem, 3.5vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.25;
+
+    strong {
+      color: var(--color-primary);
+    }
+  }
+
+  &__note {
+    margin: s.$space-2 0 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+}

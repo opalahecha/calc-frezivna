@@ -1,0 +1,36 @@
+.frezivna-selection-notice {
+  position: fixed;
+  z-index: 1000;
+  inset-inline: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  align-items: center;
+  gap: 10px;
+  margin-inline: auto;
+  padding: 10px 14px;
+  border-inline-start: 4px solid #c92a1f;
+  border-radius: 12px;
+  color: #1a1210;
+  background: #fff;
+  box-shadow: 0 6px 20px rgb(26 18 16 / 22%);
+  font:
+    700 0.8125rem/1.35 Montserrat,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.frezivna-selection-notice a {
+  flex: none;
+  color: #c92a1f;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.frezivna-selection-notice a:focus-visible {
+  outline: 2px solid #c92a1f;
+  outline-offset: 3px;
+}

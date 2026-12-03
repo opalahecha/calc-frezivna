@@ -2,10 +2,12 @@ node_modules/
 dist/
 coverage/
 *.local
+/src/frezivna.code-workspace
+tests/
 .env
 .env.*
 !.env.example
 *.tsbuildinfo
 /README.md
-docs/
 scripts/
+docs/
